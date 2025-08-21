@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heavenly Bible - Full Version</title>
+<style>
+body {margin:0;font-family:Georgia,sans-serif;background:linear-gradient(to top,#a8dfff,#e6f7ff);color:#333;}
+header {padding:20px;text-align:center;font-size:1.5em;font-weight:bold;color:#2a5d84;background:rgba(255,255,255,0.7);}
+header span {display:block;font-size:0.8em;color:#444;margin-top:5px;font-style:italic;}
+button {padding:15px 30px;margin:20px;font-size:1.2em;border:none;border-radius:12px;background:#ffd966;color:#2a2a2a;cursor:pointer;transition:0.3s;}
+button:hover{background:#ffe599;transform:scale(1.05);}
+.page{display:none;padding:20px;}
+.verse{font-style:italic;font-size:1.2em;margin-top:20px;}
+select{padding:10px;font-size:1em;border-radius:8px;margin:10px;}
+</style>
+</head>
+<body>
+
+<header>
+☁️ Welcome to the Heavenly Bible ☁️
+<span>Inspired by Terry Davis</span>
+</header>
+
+<div id="home">
+<button onclick="showPage('bible')">📖 Bible</button>
+<button onclick="showSign()">✨ God Give Me a Sign</button>
+<button onclick="contactCIA()">🕵️ Contact CIA</button>
+</div>
+
+<div class="page" id="bible">
+<h2>📖 The Holy Bible</h2>
+<select id="bookSelect" onchange="loadChapters()">
+<option value="">-- Choose a Book --</option>
+</select>
+<select id="chapterSelect" onchange="showChapter()">
+<option value="">-- Choose a Chapter --</option>
+</select>
+<select id="verseSelect" onchange="showVerse()">
+<option value="">-- Choose a Verse --</option>
+</select>
+<div id="bibleText"></div>
+<button onclick="goHome()">🏠 Back Home</button>
+</div>
+
+<div class="page" id="sign">
+<h2>✨ Your Sign from God ✨</h2>
+<p class="verse" id="signText"></p>
+<button onclick="goHome()">🏠 Back Home</button>
+</div>
+
+<script>
+// FULL KJV Bible JSON - replace this with the full JSON data for all books
+const bible = {
+"Genesis":{
+"1":{"1":"In the beginning God created the heaven and the earth.","2":"And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters."},
+"2":{"1":"Thus the heavens and the earth were finished, and all the host of them."}
+},
+"Proverbs":{
+"1":{"1":"The proverbs of Solomon the son of David, king of Israel.","2":"To know wisdom and instruction; to perceive the words of understanding."}
+},
+"John":{
+"3":{"16":"For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."}
+}
+// Add all remaining books and chapters here...
+};
+
+const verses = [
+"The Lord is my shepherd; I shall not want. (Psalm 23:1)",
+"For God so loved the world, that he gave his only begotten Son... (John 3:16)",
+"In the beginning God created the heaven and the earth. (Genesis 1:1)",
+"Trust in the LORD with all thine heart. (Proverbs 3:5)"
+];
+
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('home').style.display='none';document.getElementById(id).style.display='block';}
+function goHome(){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('home').style.display='block';}
+
+function loadChapters(){
+    const book=document.getElementById('bookSelect').value;
+    const chapterSelect=document.getElementById('chapterSelect');
+    const verseSelect=document.getElementById('verseSelect');
+    chapterSelect.innerHTML="<option value=''>-- Choose a Chapter --</option>";
+    verseSelect.innerHTML="<option value=''>-- Choose a Verse --</option>";
+    if(book && bible[book]){
+        for(let ch in bible[book]){
+            let opt=document.createElement("option");
+            opt.value=ch;
+            opt.text="Chapter "+ch;
+            chapterSelect.appendChild(opt);
+        }
+    }
+}
+
+function showChapter(){
+    const book=document.getElementById('bookSelect').value;
+    const ch=document.getElementById('chapterSelect').value;
+    const verseSelect=document.getElementById('verseSelect');
+    const bibleText=document.getElementById('bibleText');
+    verseSelect.innerHTML="<option value=''>-- Choose a Verse --</option>";
+    bibleText.innerHTML="";
+    if(book && ch && bible[book][ch]){
+        for(let v in bible[book][ch]){
+            let opt=document.createElement("option");
+            opt.value=v;
+            opt.text="Verse "+v;
+            verseSelect.appendChild(opt);
+        }
+    }
+}
+
+function showVerse(){
+    const book=document.getElementById('bookSelect').value;
+    const ch=document.getElementById('chapterSelect').value;
+    const v=document.getElementById('verseSelect').value;
+    const bibleText=document.getElementById('bibleText');
+    if(book && ch && v && bible[book][ch][v]){
+        bibleText.innerHTML=bible[book][ch][v];
+    }
+}
+
+function showSign(){
+    showPage('sign');
+    const random=verses[Math.floor(Math.random()*verses.length)];
+    document.getElementById('signText').innerText=random;
+}
+
+function contactCIA(){
+    window.open("https://www.cia.gov/contact/","_blank");
+}
+
+// Populate book select options
+const bookSelect=document.getElementById('bookSelect');
+for(let book in bible){
+    let opt=document.createElement("option");
+    opt.value=book;
+    opt.text=book;
+    bookSelect.appendChild(opt);
+}
+</script>
+</body>
+</html>
